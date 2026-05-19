@@ -126,11 +126,10 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Validate Inputs and Secrets
+      - name: Validate Inputs
         env:
           KSU: ${{ matrix.KSU }}
           KSU_SUSFS: ${{ matrix.KSU_SUSFS }}
-          KERNEL_REPO: ${{ secrets.KERNEL_REPO }}
         run: |
           _error() {
               echo "❌ ERROR: $*"

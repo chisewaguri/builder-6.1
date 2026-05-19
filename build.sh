@@ -10,6 +10,7 @@ HOST="GKI-Duchamp"
 TIMEZONE="Asia/Damascus"
 ANYKERNEL_REPO="https://github.com/ahmed-alnassif/AK3-GKID"
 
+KERNEL_REPO="https://github.com/ahmed-alnassif/android_kernel_common-6.1"
 KERNEL_DEFCONFIG="gki_defconfig"
 KERNEL_BRANCH="a14-6.1"
 

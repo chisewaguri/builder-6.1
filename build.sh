@@ -283,6 +283,12 @@ AK3_ZIP_NAME=${AK3_ZIP_NAME//VARIANT/$VARIANT}
 log "Patching custom configs..."
 source $WORKDIR/patches/gki_defconfig.sh
 
+# spoof stock
+STOCK_USER="build-user"
+STOCK_HOST="build-host"
+STOCK_TIMESTAMP="Mon Jan 15 10:30:00 UTC 2024"  
+STOCK_LOCALVERSION="-android14-11-g1a2b3c4d5e6" 
+
 # set localversion
 if [ "${TODO:-kernel}" = "kernel" ]; then
   LATEST_COMMIT_HASH=$(git rev-parse --short HEAD)
@@ -291,16 +297,15 @@ if [ "${TODO:-kernel}" = "kernel" ]; then
   else
     SUFFIX="${RELEASE}/${LATEST_COMMIT_HASH}"
   fi
-  config --set-str CONFIG_LOCALVERSION "-$KERNEL_NAME/$SUFFIX"
+  config --set-str CONFIG_LOCALVERSION "$STOCK_LOCALVERSION"
   config --disable CONFIG_LOCALVERSION_AUTO
   sed -i 's/echo "+"/# echo "+"/g' scripts/setlocalversion
 fi
 
 # Declare needed variables
-export KBUILD_BUILD_USER="$USER"
-export KBUILD_BUILD_HOST="$HOST"
-export KBUILD_BUILD_TIMESTAMP=$(git -C $KSRC log -1 --format=%cd --date=format-local:'%a %b %d %T %z %Y')
-export KCFLAGS="-w"
+export KBUILD_BUILD_USER="$STOCK_USER"
+export KBUILD_BUILD_HOST="$STOCK_HOST"
+export KBUILD_BUILD_TIMESTAMP="$STOCK_TIMESTAMP"
 MAKE_ARGS=(
   LLVM=1
   LLVM_IAS=1
